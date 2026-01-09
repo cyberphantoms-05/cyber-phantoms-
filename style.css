@@ -189,3 +189,91 @@ li {
   .container {
     padding: 24px;
   }
+
+/* ===================== DECENT WELCOME PAGE ========== */
+
+/* Logo Box */
+.logo-box {
+  margin-bottom: 30px;
+  transition: all 0.3s ease;
+}
+
+.logo {
+  width: 140px;
+  height: 140px;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+  transition: all 0.4s ease;
+}
+
+.logo:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.5);
+}
+
+/* Main Title */
+.main-title {
+  font-size: 52px;
+  font-weight: 900;
+  margin: 25px 0 15px 0;
+  color: #00ffff;
+  text-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+}
+
+.main-title:hover {
+  text-shadow: 0 0 25px rgba(0, 255, 255, 0.7);
+}
+
+/* Tagline */
+.tagline {
+  font-size: 15px;
+  color: #00ccff;
+  margin: 10px 0 20px 0;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+/* Divider */
+.divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00ffff, transparent);
+  margin: 20px auto 20px auto;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: 13px;
+  color: #999;
+  margin: 15px 0 30px 0;
+  font-style: italic;
+}
+
+/* Main Button */
+.btn-main {
+  padding: 13px 40px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #00ffff, #00cc88);
+  color: #000;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 20px rgba(0, 255, 255, 0.2);
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.btn-main:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 255, 255, 0.4);
+}
+
+.btn-main:active {
+  transform: translateY(-1px);
+}
