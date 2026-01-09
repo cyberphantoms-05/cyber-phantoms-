@@ -283,3 +283,9 @@ li {
   width: 100px;
   height: 100px;
 }
+
+/* ===================== SMALLER LOGO ================= */
+.logo {
+  width: 70px;
+  height: 70px;
+}
