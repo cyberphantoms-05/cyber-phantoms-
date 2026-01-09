@@ -289,3 +289,36 @@ li {
   width: 70px;
   height: 70px;
 }
+
+/* ===================== LOGO CARD DESIGN =========== */
+.logo-card {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 280px;
+  height: 280px;
+  margin: 0 auto 30px auto;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.logo-card:hover {
+  box-shadow: 0 0 50px rgba(0, 255, 255, 0.4);
+  border-color: rgba(0, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.logo {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
