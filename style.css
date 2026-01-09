@@ -297,3 +297,48 @@ body.welcome {
   animation: gradientFlow 8s ease infinite;
   min-height: 100vh;
 }
+
+/* ===================== VERIFY PAGE STYLES ========== */
+body.verify {
+  background: radial-gradient(circle at top, #1b2735, #090a0f);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.verify .box {
+  background: rgba(0, 0, 0, 0.65);
+  padding: 40px;
+  border-radius: 18px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+#welcomeOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: radial-gradient(circle at top, #1b2735, #090a0f);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 50px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: 1000;
+}
+
+#welcomeOverlay.show {
+  opacity: 1;
+}
+
+#welcomeOverlay h1 {
+  font-size: 48px;
+  text-align: center;
+  color: #00ffff;
+  text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
