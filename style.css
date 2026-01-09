@@ -277,3 +277,9 @@ li {
 .btn-main:active {
   transform: translateY(-1px);
 }
+
+/* ===================== LOGO SIZE ADJUSTMENT ======== */
+.logo {
+  width: 100px;
+  height: 100px;
+}
