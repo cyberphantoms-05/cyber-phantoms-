@@ -341,3 +341,24 @@ li {
 
 /* Ensure index enter button is centered */
 .center .btn { margin: 0 auto; display: inline-block; }
+
+/* ===================== CENTER EVENT IMAGES (DETAIL PAGES) ======= */
+.container > img {
+  display: block;
+  margin: 18px auto;
+  max-width: 260px;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.55);
+}
+
+/* Center 'Back' links on event pages */
+.back {
+  display: inline-block;
+  margin: 28px auto 0 auto;
+}
+
+/* If you want a slightly larger image for some events, add a helper class in the HTML: */
+/* e.g. <img class="event-img-large" ...> */
+.event-img-large { max-width: 360px; }
+.event-img-small { max-width: 180px; }
