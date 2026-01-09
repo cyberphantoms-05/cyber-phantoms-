@@ -1,0 +1,6 @@
+body.welcome {
+  background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #e94560, #533483, #1a1a2e);
+  background-size: 400% 400%;
+  animation: gradientFlow 8s ease infinite;
+  min-height: 100vh;
+}

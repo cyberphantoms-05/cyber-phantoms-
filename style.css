@@ -1,16 +1,12 @@
-/* =======================
-   GLOBAL RESET
-======================= */
+/* ===================== RESET ===================== */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
 }
 
-/* =======================
-   BODY & BACKGROUND
-======================= */
+/* ===================== BODY ===================== */
 body {
   min-height: 100vh;
   background: radial-gradient(circle at top, #1b2735, #090a0f);
@@ -20,166 +16,153 @@ body {
   align-items: center;
 }
 
-/* =======================
-   MAIN CONTAINER
-======================= */
+/* ===================== CONTAINER ===================== */
 .container {
   width: 90%;
-  max-width: 1200px;
+  max-width: 1150px;
   background: rgba(0, 0, 0, 0.65);
   border-radius: 18px;
-  padding: 45px;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
-  animation: fadeIn 0.6s ease;
+  padding: 40px;
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.6);
+  animation: fadeIn 0.4s ease;
 }
 
-/* =======================
-   HEADINGS & TEXT
-======================= */
+/* ===================== HEADINGS ===================== */
 h1 {
   text-align: center;
-  font-size: 34px;
-  margin-bottom: 20px;
-  letter-spacing: 1px;
+  font-size: 30px;
+  margin-bottom: 16px;
 }
 
 h3 {
-  margin-bottom: 10px;
+  margin-top: 18px;
+  margin-bottom: 6px;
 }
 
+/* ===================== TEXT ===================== */
 p {
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 14.5px;
+  line-height: 1.7;
   opacity: 0.9;
 }
 
-/* Subtitle / tagline */
 .tagline {
   text-align: center;
-  max-width: 750px;
-  margin: 0 auto 40px auto;
-  font-size: 16px;
+  max-width: 760px;
+  margin: 0 auto 30px auto;
+  font-size: 15px;
   opacity: 0.85;
 }
 
-/* =======================
-   CARD GRID
-======================= */
+/* ===================== DASHBOARD CARDS ===================== */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 26px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
 }
 
-/* =======================
-   CARD DESIGN
-======================= */
 .card {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.07),
     rgba(255, 255, 255, 0.02)
   );
-  border-radius: 16px;
-  padding: 26px;
+  border-radius: 15px;
+  padding: 24px;
   text-align: center;
   text-decoration: none;
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  transition: all 0.35s ease;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: all 0.3s ease;
 }
 
 .card:hover {
-  transform: translateY(-8px) scale(1.02);
+  transform: translateY(-5px);
   background: linear-gradient(
     145deg,
-    rgba(0, 212, 255, 0.25),
+    rgba(0, 212, 255, 0.22),
     rgba(0, 212, 255, 0.1)
   );
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.6);
 }
 
 .card p {
-  font-size: 14px;
   margin-top: 6px;
-  opacity: 0.85;
+  font-size: 13.5px;
 }
 
-/* =======================
-   EVENT DETAIL SECTION
-======================= */
-.event-details {
-  margin-top: 25px;
-  line-height: 1.8;
-  font-size: 16px;
-}
-
-.event-details p {
-  margin-bottom: 12px;
-}
-
-.event-details ul {
-  margin: 12px 0 20px 22px;
-}
-
-.event-details li {
-  margin-bottom: 8px;
-}
-
-/* =======================
-   IMAGES INSIDE EVENTS
-======================= */
-img {
-  max-width: 100%;
-  border-radius: 16px;
+/* ===================== FRONT / HERO IMAGE ===================== */
+.hero-image {
   display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 20px auto 26px auto;
+  border-radius: 16px;
+  box-shadow: 0 12px 26px rgba(0,0,0,0.55);
 }
 
-/* =======================
-   BUTTONS & LINKS
-======================= */
+/* ===================== EVENT PAGE LAYOUT ===================== */
+.event-layout {
+  display: flex;
+  gap: 34px;
+  margin-top: 26px;
+  align-items: center;
+}
+
+/* LEFT CONTENT */
+.event-text {
+  flex: 1.3;
+}
+
+/* RIGHT IMAGE */
+.event-image {
+  flex: 0.7;
+  display: flex;
+  justify-content: center;
+}
+
+.event-image img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 14px;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.55);
+}
+
+/* ===================== LISTS ===================== */
+ul {
+  margin: 10px 0 18px 20px;
+}
+
+li {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+/* ===================== BUTTONS ===================== */
 .back,
 .btn {
   display: inline-block;
-  margin-top: 30px;
-  padding: 12px 34px;
-  border-radius: 40px;
+  margin-top: 28px;
+  padding: 11px 30px;
+  border-radius: 36px;
   background: linear-gradient(135deg, #00d4ff, #00a8cc);
   color: #000;
   text-decoration: none;
   font-weight: 600;
-  transition: all 0.3s ease;
+  transition: 0.3s;
 }
 
 .back:hover,
 .btn:hover {
-  transform: scale(1.06);
-  box-shadow: 0 10px 25px rgba(0, 212, 255, 0.4);
+  transform: scale(1.05);
+  box-shadow: 0 10px 24px rgba(0,212,255,0.4);
 }
 
-/* =======================
-   WELCOME PAGE SUPPORT
-======================= */
-.welcome {
-  background: radial-gradient(circle at top, #1b2735, #050608);
-}
-
-.center {
-  text-align: center;
-}
-
-.logo {
-  width: 150px;
-  margin-bottom: 20px;
-}
-
-/* =======================
-   ANIMATIONS
-======================= */
+/* ===================== ANIMATION ===================== */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(25px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -187,65 +170,8 @@ img {
   }
 }
 
-/* =======================
-   RESPONSIVE
-======================= */
-@media (max-width: 700px) {
-  h1 {
-    font-size: 26px;
-  }
-
-  .container {
-    padding: 28px;
-  }
-
-  .tagline {
-    font-size: 14px;
-  }
-}
-@media (max-width: 400px) {
-  .btn,
-  .back {
-    padding: 10px 24px;
-    font-size: 14px;
-  }
-}/* ===== EVENT IMAGES SIZE FIX ===== */
-.event-details img,
-.container > img {
-  max-width: 750px;
-  width: 100%;
-  display: block;
-  margin: 0 auto 25px auto;
-  border-radius: 14px;
-  box-shadow: 0 12px 25px rgba(0,0,0,0.5);
-}
-/* ===== EVENT PAGE LAYOUT (CONTENT + IMAGE SIDE BY SIDE) ===== */
-.event-layout {
-  display: flex;
-  gap: 35px;
-  align-items: flex-start;
-  margin-top: 25px;
-}
-
-/* LEFT SIDE CONTENT */
-.event-text {
-  flex: 1.2;
-}
-
-/* RIGHT SIDE IMAGE */
-.event-image {
-  flex: 0.8;
-}
-
-.event-image img {
-  width: 100%;
-  max-width: 360px;
-  border-radius: 14px;
-  box-shadow: 0 10px 22px rgba(0,0,0,0.5);
-}
-
-/* MOBILE FIX */
-@media (max-width: 800px) {
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 900px) {
   .event-layout {
     flex-direction: column;
   }
@@ -253,4 +179,121 @@ img {
   .event-image img {
     max-width: 100%;
   }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 24px;
+  }
+
+  .container {
+    padding: 24px;
+  }
+}
+/* ===================== IMAGE CENTERING & SIZE ======== */
+img {
+  display: block;
+  margin: 0 auto;
+  max-width: 400px;
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* ===================== CENTER ALIGNMENT ============== */
+.center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.center h1 {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.center .btn {
+  align-self: center;
+}
+
+/* ===================== LOGO SPACING ================= */
+.center h1 {
+  margin-top: 30px;
+}
+
+/* ===================== WELCOME PAGE BACKGROUND ====== */
+body.welcome {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('assets/psd.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* ===================== ANIMATED GRADIENT BACKGROUND = */
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+body.welcome {
+  background: linear-gradient(-45deg, #1b4c7a, #ff6b35, #004e89, #f7931e, #1b4c7a);
+  background-size: 400% 400%;
+  animation: gradientFlow 8s ease infinite;
+  min-height: 100vh;
+}
+
+body.welcome {
+  background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #e94560, #533483, #1a1a2e);
+  background-size: 400% 400%;
+  animation: gradientFlow 8s ease infinite;
+  min-height: 100vh;
+}
+
+/* ===================== BLACK TO BLUE GRADIENT ======= */
+body.welcome {
+  background: linear-gradient(-45deg, #000000, #001a4d, #003399, #0052cc, #0066ff, #000000);
+  background-size: 400% 400%;
+  animation: gradientFlow 8s ease infinite;
+  min-height: 100vh;
+}
+
+/* ===================== BLACK TO NEON GRADIENT ======= */
+body.welcome {
+  background: linear-gradient(-45deg, #000000, #0a0e27, #1a1a3e, #00ff88, #00ffff, #ff00ff, #000000);
+  background-size: 400% 400%;
+  animation: gradientFlow 8s ease infinite;
+  min-height: 100vh;
+}
+
+/* ===================== NEON DARK BLUE GRADIENT ====== */
+body.welcome {
+  background: linear-gradient(-45deg, #000000, #001a33, #003366, #0052cc, #0066ff, #00ccff, #000000);
+  background-size: 400% 400%;
+  animation: gradientFlow 8s ease infinite;
+  min-height: 100vh;
+}
+
+/* ===================== BLACK TO NEON DARK BLUE ====== */
+body.welcome {
+  background: linear-gradient(-45deg, #000000, #000814, #001d3d, #003f5c, #0066cc, #00a8ff, #000000);
+  background-size: 400% 400%;
+  animation: gradientFlow 8s ease infinite;
+  min-height: 100vh;
+}
+
+/* ===================== DARK COLORS ONLY GRADIENT ==== */
+body.welcome {
+  background: linear-gradient(-45deg, #000000, #0a0a0a, #1a1a2e, #16213e, #0f3460, #0a0a0a, #000000);
+  background-size: 400% 400%;
+  animation: gradientFlow 8s ease infinite;
+  min-height: 100vh;
 }
