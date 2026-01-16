@@ -3,6 +3,22 @@
 <head>
   <title>Cyber Phantom – Dashboard</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .main-tabs { display: flex; justify-content: center; gap: 15px; margin: 20px 0; flex-wrap: wrap; }
+    .main-tab-btn { padding: 12px 25px; background: rgba(0, 255, 255, 0.2); border: 2px solid #00ffff; color: #00ffff; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 15px; transition: all 0.3s; }
+    .main-tab-btn.active { background: linear-gradient(135deg, #00ffff, #00cc88); color: #000; border-color: #00cc88; }
+    .main-tab-btn:hover { background: rgba(0, 255, 255, 0.4); }
+    
+    .sub-tabs { display: flex; justify-content: center; gap: 12px; margin: 15px 0; }
+    .sub-tab-btn { padding: 8px 18px; background: rgba(0, 255, 255, 0.15); border: 1px solid #00ffff; color: #00ffff; border-radius: 6px; cursor: pointer; font-weight: 500; font-size: 13px; transition: all 0.3s; }
+    .sub-tab-btn.active { background: rgba(1, 252, 193, 0.988); color: #000; border-color: #00cc88; }
+    .sub-tab-btn:hover { background: rgba(0, 255, 255, 0.229); }
+    
+    .main-tab-content { display: none; }
+    .main-tab-content.active { display: block; }
+    .sub-tab-content { display: none; }
+    .sub-tab-content.active { display: block; }
+  </style>
 </head>
 <body>
 
@@ -13,26 +29,161 @@
       A smart platform to explore past, live and upcoming tech & community events
     </p>
 
-    <div class="cards">
+    <!-- Main Tabs: Current, Upcoming, Previous -->
+    <div class="main-tabs">
+      <button class="main-tab-btn active" onclick="showMainTab('upcoming')">📗 Upcoming</button>
+      <button class="main-tab-btn" onclick="showMainTab('current')">🔴 Current</button>
+      <button class="main-tab-btn" onclick="showMainTab('previous')">📕 Previous</button>
+    </div>
 
-      <a href="./events/previous.html" class="card">
-        <h3>📕 Previous Events</h3>
-        <p>Explore events that have already been conducted and their impact.</p>
-      </a>
+    <!-- ==================== UPCOMING EVENTS ==================== -->
+    <div id="upcoming" class="main-tab-content active">
+      <!-- Sub Tabs: Online, Offline -->
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" onclick="showSubTab('upcoming', 'online')">💻 Online</button>
+        <button class="sub-tab-btn" onclick="showSubTab('upcoming', 'offline')">📍 Offline</button>
+      </div>
 
-      <a href="./events/current.html" class="card">
-        <h3>🔴 Current Events</h3>
-        <p>Check out events that are currently live or ongoing.</p>
-      </a>
+      <!-- Online Events -->
+      <div id="upcoming-online" class="sub-tab-content active">
+        <div class="cards">
+          <a href="./events/upcoming/uses-of-ai-tools-google.html" class="card">
+            <h3>🤖 AI Tools by Google</h3>
+            <p>Practical AI learning online.</p>
+          </a>
+          <a href="./events/upcoming/free-soc-analyst-sam.html" class="card">
+            <h3>🛡️ Free SOC Analyst</h3>
+            <p>Cybersecurity fundamentals online.</p>
+          </a>
+          <a href="./events/upcoming/google-dorking-sam.html" class="card">
+            <h3>🔍 Google Dorking</h3>
+            <p>Advanced search techniques online.</p>
+          </a>
+          <a href="./events/upcoming/kaggle-competition-google.html" class="card">
+            <h3>📊 Kaggle Competition</h3>
+            <p>Data science challenge online.</p>
+          </a>
+        </div>
+      </div>
 
-      <a href="./events/upcoming.html" class="card">
-        <h3>📗 Upcoming Events</h3>
-        <p>Discover what exciting events are planned next.</p>
-      </a>
+      <!-- Offline Events -->
+      <div id="upcoming-offline" class="sub-tab-content">
+        <div class="cards">
+          <a href="./events/upcoming/learn-hacking-android-sam.html" class="card">
+            <h3>📱 Android Hacking</h3>
+            <p>Ethical hacking basics offline.</p>
+          </a>
+        </div>
+      </div>
+    </div>
 
+    <!-- ==================== CURRENT EVENTS ==================== -->
+    <div id="current" class="main-tab-content">
+      <!-- Sub Tabs: Online, Offline -->
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" onclick="showSubTab('current', 'online')">💻 Online</button>
+        <button class="sub-tab-btn" onclick="showSubTab('current', 'offline')">📍 Offline</button>
+      </div>
+
+      <!-- Online Events -->
+      <div id="current-online" class="sub-tab-content active">
+        <div class="cards">
+          <a href="./events/current/techsprint-hackathon.html" class="card">
+            <h3>🔴 TechSprint Hackathon</h3>
+            <p>Live coding challenge online.</p>
+          </a>
+          <a href="./events/current/google-cloud-bootcamp.html" class="card">
+            <h3>☁️ Google Cloud Bootcamp</h3>
+            <p>Cloud fundamentals & labs online.</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Offline Events -->
+      <div id="current-offline" class="sub-tab-content">
+        <div class="cards">
+          <a href="./events/current/sports-fitness-drive.html" class="card">
+            <h3>🏋️ Sports & Fitness Drive</h3>
+            <p>Health & sports activities offline.</p>
+          </a>
+          <a href="./events/current/cultural-fest.html" class="card">
+            <h3>🎨 Cultural Fest</h3>
+            <p>Music, dance & performances offline.</p>
+          </a>
+          <a href="./events/current/sustainability-campaign.html" class="card">
+            <h3>♻️ Sustainability Campaign</h3>
+            <p>Eco-friendly initiatives offline.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PREVIOUS EVENTS ==================== -->
+    <div id="previous" class="main-tab-content">
+      <!-- Sub Tabs: Online, Offline -->
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" onclick="showSubTab('previous', 'online')">💻 Online</button>
+        <button class="sub-tab-btn" onclick="showSubTab('previous', 'offline')">📍 Offline</button>
+      </div>
+
+      <!-- Online Events -->
+      <div id="previous-online" class="sub-tab-content active">
+        <div class="cards">
+          <a href="./events/previous /ai-agents.html" class="card">
+            <h3>🤖 AI Agents Workshop</h3>
+            <p>Hands-on AI & automation learning online.</p>
+          </a>
+          <a href="./events/previous /career-guidance-programs.html" class="card">
+            <h3>🎓 Career Guidance</h3>
+            <p>Helping students choose careers online.</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Offline Events -->
+      <div id="previous-offline" class="sub-tab-content">
+        <div class="cards">
+          <a href="./events/previous /blood-donation-camp.html" class="card">
+            <h3>🩸 Blood Donation Camp</h3>
+            <p>Community health & volunteer initiative offline.</p>
+          </a>
+          <a href="./events/previous /awareness-rallies.html" class="card">
+            <h3>📢 Awareness Rallies</h3>
+            <p>Social awareness campaigns offline.</p>
+          </a>
+          <a href="./events/previous /theatre-street-plays.html" class="card">
+            <h3>🎭 Theatre & Street Plays</h3>
+            <p>Art with social message offline.</p>
+          </a>
+        </div>
+      </div>
     </div>
 
   </div>
+
+  <script>
+    function showMainTab(tabName) {
+      const mainContents = document.querySelectorAll('.main-tab-content');
+      const mainButtons = document.querySelectorAll('.main-tab-btn');
+      
+      mainContents.forEach(tab => tab.classList.remove('active'));
+      mainButtons.forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById(tabName).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    function showSubTab(mainTab, subTab) {
+      const subContents = document.querySelectorAll(`#${mainTab} .sub-tab-content`);
+      const subButtons = document.querySelectorAll(`#${mainTab} .sub-tab-btn`);
+      
+      subContents.forEach(tab => tab.classList.remove('active'));
+      subButtons.forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById(`${mainTab}-${subTab}`).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
 
 </body>
 </html>

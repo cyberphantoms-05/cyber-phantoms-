@@ -3,6 +3,14 @@
 <head>
   <title>Current Events</title>
   <link rel="stylesheet" href="../style.css">
+  <style>
+    .tab-buttons { display: flex; justify-content: center; gap: 15px; margin: 20px 0; }
+    .tab-btn { padding: 10px 20px; background: rgba(0, 255, 255, 0.2); border: 1px solid #00ffff; color: #00ffff; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+    .tab-btn.active { background: linear-gradient(135deg, #00ffff, #00cc88); color: #000; }
+    .tab-btn:hover { background: rgba(0, 255, 255, 0.4); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+  </style>
 </head>
 <body>
 
@@ -12,37 +20,86 @@
       Events that are currently live or ongoing.
     </p>
 
-    <div class="cards">
+    <!-- Tab Buttons -->
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="showTab('all')">All Events</button>
+      <button class="tab-btn" onclick="showTab('online')">💻 Online</button>
+      <button class="tab-btn" onclick="showTab('offline')">📍 Offline</button>
+    </div>
 
-      <a href="./current/techsprint-hackathon.html" class="card">
-        <h3>🔴 TechSprint Hackathon</h3>
-        <p>Live coding & innovation challenge.</p>
-      </a>
+    <!-- All Events Tab -->
+    <div id="all" class="tab-content active">
+      <div class="cards">
+        <a href="./current/techsprint-hackathon.html" class="card">
+          <h3>🔴 TechSprint Hackathon</h3>
+          <p>Live coding & innovation challenge.</p>
+        </a>
+        <a href="./current/google-cloud-bootcamp.html" class="card">
+          <h3>☁️ Google Cloud Bootcamp</h3>
+          <p>Cloud fundamentals & labs.</p>
+        </a>
+        <a href="./current/sports-fitness-drive.html" class="card">
+          <h3>🏋️ Sports & Fitness Drive</h3>
+          <p>Health & sports activities.</p>
+        </a>
+        <a href="./current/cultural-fest.html" class="card">
+          <h3>🎨 Cultural Fest</h3>
+          <p>Music, dance & performances.</p>
+        </a>
+        <a href="./current/sustainability-campaign.html" class="card">
+          <h3>♻️ Sustainability Campaign</h3>
+          <p>Eco-friendly initiatives.</p>
+        </a>
+      </div>
+    </div>
 
-      <a href="./current/google-cloud-bootcamp.html" class="card">
-        <h3>☁️ Google Cloud Bootcamp</h3>
-        <p>Cloud fundamentals & labs.</p>
-      </a>
+    <!-- Online Events Tab -->
+    <div id="online" class="tab-content">
+      <div class="cards">
+        <a href="./current/techsprint-hackathon.html" class="card">
+          <h3>🔴 TechSprint Hackathon</h3>
+          <p>Live coding challenge online.</p>
+        </a>
+        <a href="./current/google-cloud-bootcamp.html" class="card">
+          <h3>☁️ Google Cloud Bootcamp</h3>
+          <p>Cloud fundamentals & labs online.</p>
+        </a>
+      </div>
+    </div>
 
-      <a href="./current/sports-fitness-drive.html" class="card">
-        <h3>🏋️ Sports & Fitness Drive</h3>
-        <p>Health & sports activities.</p>
-      </a>
-
-      <a href="./current/cultural-fest.html" class="card">
-        <h3>🎨 Cultural Fest</h3>
-        <p>Music, dance & performances.</p>
-      </a>
-
-      <a href="./current/sustainability-campaign.html" class="card">
-        <h3>♻️ Sustainability Campaign</h3>
-        <p>Eco-friendly initiatives.</p>
-      </a>
-
+    <!-- Offline Events Tab -->
+    <div id="offline" class="tab-content">
+      <div class="cards">
+        <a href="./current/sports-fitness-drive.html" class="card">
+          <h3>🏋️ Sports & Fitness Drive</h3>
+          <p>Health & sports activities offline.</p>
+        </a>
+        <a href="./current/cultural-fest.html" class="card">
+          <h3>🎨 Cultural Fest</h3>
+          <p>Music, dance & performances offline.</p>
+        </a>
+        <a href="./current/sustainability-campaign.html" class="card">
+          <h3>♻️ Sustainability Campaign</h3>
+          <p>Eco-friendly initiatives offline.</p>
+        </a>
+      </div>
     </div>
 
     <a href="../dashboard.html" class="back">← Back to Dashboard</a>
   </div>
+
+  <script>
+    function showTab(tabName) {
+      const contents = document.querySelectorAll('.tab-content');
+      const buttons = document.querySelectorAll('.tab-btn');
+      
+      contents.forEach(tab => tab.classList.remove('active'));
+      buttons.forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById(tabName).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
 
 </body>
 </html>

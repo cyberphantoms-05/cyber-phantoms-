@@ -3,6 +3,14 @@
 <head>
   <title>Previous Events</title>
   <link rel="stylesheet" href="../style.css">
+  <style>
+    .tab-buttons { display: flex; justify-content: center; gap: 15px; margin: 20px 0; }
+    .tab-btn { padding: 10px 20px; background: rgba(0, 255, 255, 0.2); border: 1px solid #00ffff; color: #00ffff; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+    .tab-btn.active { background: linear-gradient(135deg, #00ffff, #00cc88); color: #000; }
+    .tab-btn:hover { background: rgba(0, 255, 255, 0.4); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+  </style>
 </head>
 <body>
 
@@ -12,37 +20,86 @@
       Successfully conducted events that created real impact.
     </p>
 
-    <div class="cards">
+    <!-- Tab Buttons -->
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="showTab('all')">All Events</button>
+      <button class="tab-btn" onclick="showTab('online')">💻 Online</button>
+      <button class="tab-btn" onclick="showTab('offline')">📍 Offline</button>
+    </div>
 
-      <a href="./previous /blood-donation-camp.html" class="card">
-        <h3>🩸 Blood Donation Camp</h3>
-        <p>Community health & volunteer initiative.</p>
-      </a>
+    <!-- All Events Tab -->
+    <div id="all" class="tab-content active">
+      <div class="cards">
+        <a href="./previous /blood-donation-camp.html" class="card">
+          <h3>🩸 Blood Donation Camp</h3>
+          <p>Community health & volunteer initiative.</p>
+        </a>
+        <a href="./previous /ai-agents.html" class="card">
+          <h3>🤖 AI Agents Workshop</h3>
+          <p>Hands-on AI & automation learning.</p>
+        </a>
+        <a href="./previous /awareness-rallies.html" class="card">
+          <h3>📢 Awareness Rallies</h3>
+          <p>Social awareness campaigns.</p>
+        </a>
+        <a href="./previous /career-guidance-programs.html" class="card">
+          <h3>🎓 Career Guidance</h3>
+          <p>Helping students choose careers.</p>
+        </a>
+        <a href="./previous /theatre-street-plays.html" class="card">
+          <h3>🎭 Theatre & Street Plays</h3>
+          <p>Art with social message.</p>
+        </a>
+      </div>
+    </div>
 
-      <a href="./previous /ai-agents.html" class="card">
-        <h3>🤖 AI Agents Workshop</h3>
-        <p>Hands-on AI & automation learning.</p>
-      </a>
+    <!-- Online Events Tab -->
+    <div id="online" class="tab-content">
+      <div class="cards">
+        <a href="./previous /ai-agents.html" class="card">
+          <h3>🤖 AI Agents Workshop</h3>
+          <p>Hands-on AI & automation learning online.</p>
+        </a>
+        <a href="./previous /career-guidance-programs.html" class="card">
+          <h3>🎓 Career Guidance</h3>
+          <p>Helping students choose careers online.</p>
+        </a>
+      </div>
+    </div>
 
-      <a href="./previous /awareness-rallies.html" class="card">
-        <h3>📢 Awareness Rallies</h3>
-        <p>Social awareness campaigns.</p>
-      </a>
-
-      <a href="./previous /career-guidance-programs.html" class="card">
-        <h3>🎓 Career Guidance</h3>
-        <p>Helping students choose careers.</p>
-      </a>
-
-      <a href="./previous /theatre-street-plays.html" class="card">
-        <h3>🎭 Theatre & Street Plays</h3>
-        <p>Art with social message.</p>
-      </a>
-
+    <!-- Offline Events Tab -->
+    <div id="offline" class="tab-content">
+      <div class="cards">
+        <a href="./previous /blood-donation-camp.html" class="card">
+          <h3>🩸 Blood Donation Camp</h3>
+          <p>Community health & volunteer initiative offline.</p>
+        </a>
+        <a href="./previous /awareness-rallies.html" class="card">
+          <h3>📢 Awareness Rallies</h3>
+          <p>Social awareness campaigns offline.</p>
+        </a>
+        <a href="./previous /theatre-street-plays.html" class="card">
+          <h3>🎭 Theatre & Street Plays</h3>
+          <p>Art with social message offline.</p>
+        </a>
+      </div>
     </div>
 
     <a href="../dashboard.html" class="back">← Back to Dashboard</a>
   </div>
+
+  <script>
+    function showTab(tabName) {
+      const contents = document.querySelectorAll('.tab-content');
+      const buttons = document.querySelectorAll('.tab-btn');
+      
+      contents.forEach(tab => tab.classList.remove('active'));
+      buttons.forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById(tabName).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
 
 </body>
 </html>

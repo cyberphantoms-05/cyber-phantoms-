@@ -3,6 +3,14 @@
 <head>
   <title>Upcoming Events</title>
   <link rel="stylesheet" href="../style.css">
+  <style>
+    .tab-buttons { display: flex; justify-content: center; gap: 15px; margin: 20px 0; }
+    .tab-btn { padding: 10px 20px; background: rgba(0, 255, 255, 0.2); border: 1px solid #00ffff; color: #00ffff; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+    .tab-btn.active { background: linear-gradient(135deg, #00ffff, #00cc88); color: #000; }
+    .tab-btn:hover { background: rgba(0, 255, 255, 0.4); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+  </style>
 </head>
 <body>
 
@@ -12,37 +20,86 @@
       Exciting events planned for the near future.
     </p>
 
-    <div class="cards">
+    <!-- Tab Buttons -->
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="showTab('all')">All Events</button>
+      <button class="tab-btn" onclick="showTab('online')">💻 Online</button>
+      <button class="tab-btn" onclick="showTab('offline')">📍 Offline</button>
+    </div>
 
-      <a href="./upcoming/uses-of-ai-tools-google.html" class="card">
-        <h3>🤖 AI Tools by Google</h3>
-        <p>Practical AI learning.</p>
-      </a>
+    <!-- All Events Tab -->
+    <div id="all" class="tab-content active">
+      <div class="cards">
+        <a href="./upcoming/uses-of-ai-tools-google.html" class="card">
+          <h3>🤖 AI Tools by Google</h3>
+          <p>Practical AI learning.</p>
+        </a>
+        <a href="./upcoming/free-soc-analyst-sam.html" class="card">
+          <h3>🛡️ Free SOC Analyst</h3>
+          <p>Cybersecurity fundamentals.</p>
+        </a>
+        <a href="./upcoming/learn-hacking-android-sam.html" class="card">
+          <h3>📱 Android Hacking</h3>
+          <p>Ethical hacking basics.</p>
+        </a>
+        <a href="./upcoming/google-dorking-sam.html" class="card">
+          <h3>🔍 Google Dorking</h3>
+          <p>Advanced search techniques.</p>
+        </a>
+        <a href="./upcoming/kaggle-competition-google.html" class="card">
+          <h3>📊 Kaggle Competition</h3>
+          <p>Data science challenge.</p>
+        </a>
+      </div>
+    </div>
 
-      <a href="./upcoming/free-soc-analyst-sam.html" class="card">
-        <h3>🛡️ Free SOC Analyst</h3>
-        <p>Cybersecurity fundamentals.</p>
-      </a>
+    <!-- Online Events Tab -->
+    <div id="online" class="tab-content">
+      <div class="cards">
+        <a href="./upcoming/uses-of-ai-tools-google.html" class="card">
+          <h3>🤖 AI Tools by Google</h3>
+          <p>Practical AI learning online.</p>
+        </a>
+        <a href="./upcoming/free-soc-analyst-sam.html" class="card">
+          <h3>🛡️ Free SOC Analyst</h3>
+          <p>Cybersecurity fundamentals online.</p>
+        </a>
+        <a href="./upcoming/google-dorking-sam.html" class="card">
+          <h3>🔍 Google Dorking</h3>
+          <p>Advanced search techniques online.</p>
+        </a>
+        <a href="./upcoming/kaggle-competition-google.html" class="card">
+          <h3>📊 Kaggle Competition</h3>
+          <p>Data science challenge online.</p>
+        </a>
+      </div>
+    </div>
 
-    <a href="./upcoming/learn-hacking-android-sam.html" class="card">
-        <h3>📱 Android Hacking</h3>
-        <p>Ethical hacking basics.</p>
-      </a>
-
-      <a href="./upcoming/google-dorking-sam.html" class="card">
-        <h3>🔍 Google Dorking</h3>
-        <p>Advanced search techniques.</p>
-      </a>
-
-      <a href="./upcoming/kaggle-competition-google.html" class="card">
-        <h3>📊 Kaggle Competition</h3>
-        <p>Data science challenge.</p>
-      </a>
-
+    <!-- Offline Events Tab -->
+    <div id="offline" class="tab-content">
+      <div class="cards">
+        <a href="./upcoming/learn-hacking-android-sam.html" class="card">
+          <h3>📱 Android Hacking</h3>
+          <p>Ethical hacking basics offline.</p>
+        </a>
+      </div>
     </div>
 
     <a href="../dashboard.html" class="back">← Back to Dashboard</a>
   </div>
+
+  <script>
+    function showTab(tabName) {
+      const contents = document.querySelectorAll('.tab-content');
+      const buttons = document.querySelectorAll('.tab-btn');
+      
+      contents.forEach(tab => tab.classList.remove('active'));
+      buttons.forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById(tabName).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
 
 </body>
 </html>
