@@ -29,6 +29,13 @@
       A smart platform to explore past, live and upcoming tech & community events
     </p>
 
+    <!-- Chat Assistant Button -->
+    <div style="text-align: center; margin: 20px 0;">
+      <a href="chatbot.html" style="display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, #00ffff, #00cc88); border: 2px solid #00ffff; color: #000; text-decoration: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+        💬 Ask Our Event Assistant
+      </a>
+    </div>
+
     <!-- Main Tabs: Current, Upcoming, Previous -->
     <div class="main-tabs">
       <button class="main-tab-btn active" onclick="showMainTab('upcoming')">📗 Upcoming</button>
@@ -160,30 +167,6 @@
     </div>
 
   </div>
-
-  <script>
-    function showMainTab(tabName) {
-      const mainContents = document.querySelectorAll('.main-tab-content');
-      const mainButtons = document.querySelectorAll('.main-tab-btn');
-      
-      mainContents.forEach(tab => tab.classList.remove('active'));
-      mainButtons.forEach(btn => btn.classList.remove('active'));
-      
-      document.getElementById(tabName).classList.add('active');
-      event.target.classList.add('active');
-    }
-
-    function showSubTab(mainTab, subTab) {
-      const subContents = document.querySelectorAll(`#${mainTab} .sub-tab-content`);
-      const subButtons = document.querySelectorAll(`#${mainTab} .sub-tab-btn`);
-      
-      subContents.forEach(tab => tab.classList.remove('active'));
-      subButtons.forEach(btn => btn.classList.remove('active'));
-      
-      document.getElementById(`${mainTab}-${subTab}`).classList.add('active');
-      event.target.classList.add('active');
-    }
-  </script>
-
+  <script src="script.js"></script>
 </body>
 </html>

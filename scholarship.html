@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scholarship Information</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .content-section { margin-top: 30px; }
+    .scholarship-card {
+      background: linear-gradient(135deg, rgba(0, 255, 255, 0.08), rgba(0, 204, 136, 0.08));
+      border-left: 4px solid #00ffff;
+      padding: 25px;
+      border-radius: 12px;
+      margin: 20px 0;
+      box-shadow: 0 4px 15px rgba(0, 255, 255, 0.1);
+    }
+    .scholarship-card h3 {
+      color: #00ffff;
+      font-size: 20px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .scholarship-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+    .scholarship-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(0, 255, 255, 0.2);
+      padding: 20px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+    .scholarship-box:hover {
+      border-color: #00ffff;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+      transform: translateY(-5px);
+    }
+    .scholarship-box h4 {
+      color: #00ffff;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+    .scholarship-box .amount {
+      font-size: 20px;
+      color: #00cc88;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+    .highlight { color: #00ffff; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 style="color: #00ffff; text-shadow: 0 0 15px rgba(0, 255, 255, 0.3);">🎖️ SCHOLARSHIP & FINANCIAL AID</h1>
+    <p class="tagline">Comprehensive financial assistance programs to support deserving students</p>
+    
+    <div class="content-section">
+      <h2 style="color: #00ffff; margin-bottom: 20px;">Available Scholarships</h2>
+      <p>We offer various scholarships and financial aid programs to deserving students. Explore the opportunities below:</p>
+
+      <div class="scholarship-grid">
+        <div class="scholarship-box">
+          <h4>🏆 Merit Scholarship</h4>
+          <div class="amount">₹50,000 - ₹1,00,000/year</div>
+          <ul style="font-size: 13px;">
+            <li><strong>Eligibility:</strong> 85%+ in 12th</li>
+            <li><strong>Duration:</strong> 4 years (B.Tech)</li>
+            <li><strong>Benefit:</strong> Full/partial tuition waiver + stipend</li>
+            <li><strong>Deadline:</strong> During admission</li>
+          </ul>
+        </div>
+
+        <div class="scholarship-box">
+          <h4>💰 Need-Based Scholarship</h4>
+          <div class="amount">Up to 90% tuition fee</div>
+          <ul style="font-size: 13px;">
+            <li><strong>Eligibility:</strong> Family income &lt; ₹4 LPA</li>
+            <li><strong>Duration:</strong> Throughout course</li>
+            <li><strong>Benefit:</strong> Based on financial assessment</li>
+            <li><strong>Deadline:</strong> During/after admission</li>
+          </ul>
+        </div>
+
+        <div class="scholarship-box">
+          <h4>🏛️ SC/ST/OBC Scholarship</h4>
+          <div class="amount">₹50,000 - ₹1,50,000/year</div>
+          <ul style="font-size: 13px;">
+            <li><strong>Eligibility:</strong> Scheduled Caste/Tribe/OBC</li>
+            <li><strong>Duration:</strong> Entire course</li>
+            <li><strong>Benefit:</strong> Fee waiver + hostel + stipend</li>
+            <li><strong>Deadline:</strong> During admission</li>
+          </ul>
+        </div>
+
+        <div class="scholarship-box">
+          <h4>⚽ Sports Scholarship</h4>
+          <div class="amount">25% - 100% fee waiver</div>
+          <ul style="font-size: 13px;">
+            <li><strong>Eligibility:</strong> National/state level sports</li>
+            <li><strong>Duration:</strong> Contingent on sports participation</li>
+            <li><strong>Benefit:</strong> Fee waiver + coaching support</li>
+            <li><strong>Deadline:</strong> During admission</li>
+          </ul>
+        </div>
+
+        <div class="scholarship-box">
+          <h4>👧 Girl Child Scholarship</h4>
+          <div class="amount">₹30,000 - ₹60,000/year</div>
+          <ul style="font-size: 13px;">
+            <li><strong>Eligibility:</strong> Female students, 70%+</li>
+            <li><strong>Duration:</strong> All years</li>
+            <li><strong>Benefit:</strong> Special support for women</li>
+            <li><strong>Deadline:</strong> During admission</li>
+          </ul>
+        </div>
+
+        <div class="scholarship-box">
+          <h4>🌍 Minority Scholarship</h4>
+          <div class="amount">As per govt. schemes</div>
+          <ul style="font-size: 13px;">
+            <li><strong>Eligibility:</strong> Minority communities</li>
+            <li><strong>Duration:</strong> Course period</li>
+            <li><strong>Benefit:</strong> Financial support</li>
+            <li><strong>Deadline:</strong> Throughout year</li>
+          </ul>
+        </div>
+
+        <div class="scholarship-box">
+          <h4>📚 First Generation Learner</h4>
+          <div class="amount">₹25,000 - ₹50,000/year</div>
+          <ul style="font-size: 13px;">
+            <li><strong>Eligibility:</strong> First in family for higher ed</li>
+            <li><strong>Duration:</strong> All years</li>
+            <li><strong>Benefit:</strong> Partial tuition waiver</li>
+            <li><strong>Deadline:</strong> During admission</li>
+          </ul>
+        </div>
+
+        <div class="scholarship-box">
+          <h4>🔬 Research & Innovation</h4>
+          <div class="amount">₹40,000 - ₹80,000/year</div>
+          <ul style="font-size: 13px;">
+            <li><strong>Eligibility:</strong> Excellent academics + research proposal</li>
+            <li><strong>Duration:</strong> Based on project</li>
+            <li><strong>Benefit:</strong> Research funding + lab access</li>
+            <li><strong>Deadline:</strong> Ongoing basis</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 style="color: #00ffff; margin-top: 35px; margin-bottom: 20px;">📋 How to Apply for Scholarship</h2>
+      <div class="scholarship-card">
+        <ol style="list-style: decimal; margin-left: 20px;">
+          <li><strong>Check Eligibility:</strong> Review eligibility criteria for each scholarship program</li>
+          <li><strong>Prepare Documents:</strong> Gather proof of income, caste certificate, academic records</li>
+          <li><strong>Fill Application:</strong> Complete scholarship application form (available at admissions office or online portal)</li>
+          <li><strong>Submit Documents:</strong> Submit application along with supporting documents</li>
+          <li><strong>Merit Verification:</strong> Scholarship committee reviews and verifies applications</li>
+          <li><strong>Decision Notification:</strong> Receive notification via email about scholarship status</li>
+          <li><strong>Complete Admission:</strong> If selected, proceed with admission formalities</li>
+          <li><strong>Receive Disbursement:</strong> Scholarship amount credited to your account</li>
+        </ol>
+      </div>
+
+      <h2 style="color: #00ffff; margin-top: 35px; margin-bottom: 20px;">✅ Important Guidelines</h2>
+      <div class="scholarship-card">
+        <ul>
+          <li><strong>Single Scholarship:</strong> Only one scholarship can be availed per student</li>
+          <li><strong>Academic Performance:</strong> Continuation depends on maintaining minimum <span class="highlight">CGPA of 6.5</span></li>
+          <li><strong>Limited Availability:</strong> Scholarships are limited and awarded on first-come, first-served basis</li>
+          <li><strong>Document Verification:</strong> All documents must be verified and approved before disbursement</li>
+          <li><strong>Semester Continuation:</strong> Must maintain enrollment in subsequent semesters</li>
+          <li><strong>No Backlog:</strong> Should not have any academic backlogs</li>
+          <li><strong>Attendance Requirement:</strong> Minimum 75% attendance mandatory</li>
+          <li><strong>Annual Review:</strong> Scholarships reviewed annually for renewal</li>
+        </ul>
+      </div>
+
+      <h2 style="color: #00ffff; margin-top: 35px; margin-bottom: 20px;">💳 Scholarship Disbursement Process</h2>
+      <div class="scholarship-card">
+        <h3 style="color: #00ffff; margin-bottom: 15px;">Disbursement Timeline & Method</h3>
+        <ul>
+          <li><strong>After Enrollment:</strong> Scholarships are disbursed only after document verification and enrollment</li>
+          <li><strong>Payment Schedule:</strong> Usually disbursed in two parts - 50% at beginning, 50% after mid-semester</li>
+          <li><strong>Transfer Method:</strong> Direct bank transfer to student's registered account</li>
+          <li><strong>Hostel Fee:</strong> For hostel accommodations, amount credited directly to hostel account</li>
+          <li><strong>Processing Time:</strong> Allow 30 days for scholarship credit after approval</li>
+          <li><strong>Status Tracking:</strong> Check scholarship status on student portal</li>
+          <li><strong>Tax Implications:</strong> Scholarships may be tax-exempt as per government rules</li>
+        </ul>
+      </div>
+    </div>
+
+    <a href="academic-category.html" class="back">← Back to Academics</a>
+  </div>
+</body>
+</html>

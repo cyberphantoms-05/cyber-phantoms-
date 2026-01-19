@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cyber Assistant Chatbot</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      background-attachment: fixed;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(102, 126, 234, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-header {
+      text-align: center;
+      padding: 50px 20px 30px;
+      color: white;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .logo-section img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(102, 126, 234, 0.4));
+    }
+
+    .brand-header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .brand-header p {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 5px;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .chatbot-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 120px);
+      padding: 30px 20px;
+      gap: 50px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .image-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .image-section img {
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 25px rgba(102, 126, 234, 0.5));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .options-panel {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 28px;
+      width: 300px;
+      max-height: 700px;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 212, 255, 0.1);
+      position: sticky;
+      top: 30px;
+      border: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .options-panel h2 {
+      font-size: 16px;
+      color: #1a3a3a;
+      margin-bottom: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .options-panel h2:first-of-type {
+      margin-top: 0;
+    }
+
+    .options-panel h2:not(:first-of-type) {
+      margin-top: 25px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      padding: 12px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 212, 255, 0.25);
+      text-align: left;
+    }
+
+    .option-btn:hover {
+      transform: translateX(5px);
+      box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+      background: linear-gradient(135deg, #00e5ff 0%, #00ccff 100%);
+    }
+
+    .option-btn:active {
+      transform: translateX(3px);
+    }
+
+    .chatbot-main {
+      background: rgba(20, 20, 35, 0.7);
+      border-radius: 20px;
+      padding: 0;
+      width: 550px;
+      height: 700px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(102, 126, 234, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      border: 1px solid rgba(102, 126, 234, 0.4);
+      backdrop-filter: blur(10px);
+    }
+
+    .chatbot-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 24px;
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .chatbot-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: linear-gradient(to bottom, rgba(20, 20, 35, 0.5) 0%, rgba(15, 12, 41, 0.7) 100%);
+    }
+
+    .chatbot-messages::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chatbot-messages::-webkit-scrollbar-track {
+      background: transparent;
+      border-radius: 10px;
+    }
+
+    .chatbot-messages::-webkit-scrollbar-thumb {
+      background: rgba(102, 126, 234, 0.5);
+      border-radius: 10px;
+    }
+
+    .chatbot-messages::-webkit-scrollbar-thumb:hover {
+      background: rgba(102, 126, 234, 0.7);
+    }
+
+    .message {
+      padding: 14px 16px;
+      border-radius: 12px;
+      max-width: 85%;
+      font-size: 14px;
+      line-height: 1.6;
+      word-wrap: break-word;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message.bot {
+      background: rgba(48, 43, 99, 0.6);
+      color: #e0e7ff;
+      align-self: flex-start;
+      border-left: 4px solid #667eea;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      border-radius: 16px;
+      border: 1px solid rgba(102, 126, 234, 0.3);
+    }
+
+    .message.user {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      align-self: flex-end;
+      border-right: 4px solid #764ba2;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      border-radius: 16px;
+      border: 1px solid rgba(102, 126, 234, 0.5);
+    }
+
+    .chatbot-input-area {
+      padding: 20px;
+      border-top: 1px solid rgba(102, 126, 234, 0.2);
+      display: flex;
+      gap: 10px;
+      background: rgba(20, 20, 35, 0.6);
+    }
+
+    .chatbot-input-area input {
+      flex: 1;
+      background: rgba(48, 43, 99, 0.4);
+      border: 1.5px solid rgba(102, 126, 234, 0.3);
+      color: #e0e7ff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .chatbot-input-area input::placeholder {
+      color: #9ca3d9;
+    }
+
+    .chatbot-input-area input:focus {
+      outline: none;
+      border-color: #667eea;
+      background: rgba(48, 43, 99, 0.6);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    }
+
+    .chatbot-input-area button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .chatbot-input-area button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    }
+
+    .chatbot-input-area button:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1200px) {
+      .chatbot-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .image-section {
+        order: -1;
+      }
+
+      .image-section img {
+        width: 150px;
+        height: 150px;
+      }
+
+      .options-panel {
+        width: 100%;
+        max-width: 500px;
+        max-height: none;
+        position: static;
+      }
+
+      .chatbot-main {
+        width: 100%;
+        max-width: 500px;
+        height: 600px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .chatbot-container {
+        padding: 15px;
+        gap: 15px;
+      }
+
+      .options-panel {
+        padding: 20px;
+      }
+
+      .chatbot-main {
+        height: 500px;
+      }
+
+      .message {
+        max-width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Brand Header -->
+    <div class="brand-header">
+      <div class="logo-section">
+        <img src="assets/psd.png" alt="Cyber Phantom Logo">
+        <div>
+          <h1>Cyber Phantom</h1>
+          <p>Cyber Assistant</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chatbot-container">
+      <!-- Navigation Options Panel -->
+      <div class="options-panel">
+        <h2>🔗 Navigation</h2>
+        <div class="options-list">
+          <button class="option-btn" onclick="navigateTo('events-category.html')">
+            📅 Events
+          </button>
+          <button class="option-btn" onclick="navigateTo('academic-category.html')">
+            🎓 Academics
+          </button>
+          <button class="option-btn" onclick="navigateTo('category.html')">
+            🏠 Back Home
+          </button>
+        </div>
+
+        <h2 style="margin-top: 30px;">📚 Quick Links</h2>
+        <div class="options-list">
+          <button class="option-btn" onclick="navigateTo('events/current.html')">
+            🔥 Current Events
+          </button>
+          <button class="option-btn" onclick="navigateTo('events/upcoming.html')">
+            ⏰ Upcoming Events
+          </button>
+          <button class="option-btn" onclick="navigateTo('admission-info.html')">
+            📋 Admissions
+          </button>
+          <button class="option-btn" onclick="navigateTo('scholarship.html')">
+            🏆 Scholarships
+          </button>
+          <button class="option-btn" onclick="navigateTo('fees.html')">
+            💰 Fees
+          </button>
+          <button class="option-btn" onclick="navigateTo('other-info.html')">
+            ℹ️ Campus Info
+          </button>
+        </div>
+      </div>
+
+      <!-- Logo Image Section -->
+      <div class="image-section">
+        <img src="assets/psd.png" alt="Cyber Phantom Logo">
+      </div>
+
+      <!-- Chatbot Window -->
+      <div class="chatbot-main">
+        <div class="chatbot-header">
+          <span>🤖 Cyber Assistant</span>
+          <button class="back-btn" onclick="navigateTo('category.html')">← Back</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages"></div>
+        <div class="chatbot-input-area">
+          <input type="text" id="userInput" placeholder="Ask a question..." onkeypress="handleKeyPress(event)">
+          <button onclick="sendMessage()">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let conversationHistory = [];
+
+    // Initialize chatbot with welcome message
+    window.addEventListener('load', function() {
+      addBotMessage("Hello! 👋 I'm your Cyber Assistant. Ask me about events, admissions, scholarships, campus facilities, or anything else academic!");
+      document.getElementById('userInput').focus();
+    });
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') {
+        sendMessage();
+      }
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const message = input.value.trim();
+      
+      if (!message) return;
+      
+      addUserMessage(message);
+      input.value = '';
+      
+      const response = getChatbotResponse(message);
+      setTimeout(() => {
+        addBotMessage(response);
+      }, 500);
+    }
+
+    function addUserMessage(message) {
+      const messagesDiv = document.getElementById('chatMessages');
+      const msgEl = document.createElement('div');
+      msgEl.className = 'message user';
+      msgEl.textContent = message;
+      messagesDiv.appendChild(msgEl);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      conversationHistory.push({ type: 'user', text: message });
+    }
+
+    function addBotMessage(message) {
+      const messagesDiv = document.getElementById('chatMessages');
+      const msgEl = document.createElement('div');
+      msgEl.className = 'message bot';
+      msgEl.textContent = message;
+      messagesDiv.appendChild(msgEl);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      conversationHistory.push({ type: 'bot', text: message });
+    }
+
+    function getChatbotResponse(userMessage) {
+      const msg = userMessage.toLowerCase();
+      
+      // Events responses
+      if (msg.includes('event') || msg.includes('hackathon') || msg.includes('bootcamp')) {
+        if (msg.includes('current') || msg.includes('now')) {
+          setTimeout(() => addBotMessage("🏆 TechSprint Hackathon\n📅 27 Dec - 20 Jan 2026\n💻 Online\n🔴 LIVE"), 500);
+          setTimeout(() => addBotMessage("☁️ Google Cloud Bootcamp\n📅 20-25 Jan 2026\n💻 Online\n📚 Cloud fundamentals & labs"), 1000);
+          setTimeout(() => addBotMessage("🏋️ Sports & Fitness Drive\n📅 Ongoing\n📍 Offline\n🎯 Health & wellness activities"), 1500);
+          setTimeout(() => addBotMessage("🎨 Cultural Fest\n📅 Ongoing\n📍 Offline\n🎭 Music, dance & performances"), 2000);
+          setTimeout(() => addBotMessage("♻️ Sustainability Campaign\n📅 Ongoing\n📍 Offline\n🌱 Eco-friendly initiatives"), 2500);
+          return "📅 Here are all current events:";
+        }
+        if (msg.includes('upcoming') || msg.includes('future')) {
+          setTimeout(() => addBotMessage("🤖 AI Tools by Google\n📅 Feb 18-25, 2026\n💻 Online\n🔧 Google AI tools & automation"), 500);
+          setTimeout(() => addBotMessage("🔒 Free SOC Analyst Course\n📅 Feb-Mar 2026\n💻 Online\n🛡️ Cybersecurity fundamentals"), 1000);
+          setTimeout(() => addBotMessage("🔍 Google Dorking Masterclass\n📅 Mar-Apr 2026\n💻 Online\n🔎 Advanced search & OSINT"), 1500);
+          setTimeout(() => addBotMessage("🛡️ Learn Hacking Android\n📅 Mar-Apr 2026\n💻 Online\n📱 Mobile security"), 2000);
+          setTimeout(() => addBotMessage("🏆 Kaggle Competition\n📅 Apr 2026\n💻 Online\n📊 Data science & ML"), 2500);
+          return "📅 Here are all upcoming events:";
+        }
+        return "📅 We have Current, Upcoming, and Previous events! What type interests you?";
+      }
+
+      // Academics responses
+      if (msg.includes('academic') || msg.includes('admission') || msg.includes('fee') || msg.includes('scholarship')) {
+        if (msg.includes('fee') || msg.includes('payment')) {
+          return "💰 Fee Information:\nVisit the Fees section for payment schedules and methods. Use the 'Fees' link on the left!";
+        }
+        if (msg.includes('admission') || msg.includes('exam')) {
+          return "🎓 Admission Info:\n• JEE, NEET, CUET entrance exams\n• 7-step admission process\n• Important documents required\n\nClick 'Admissions' to see full details!";
+        }
+        if (msg.includes('scholarship')) {
+          return "🏆 Scholarships Available:\n• Merit Scholarship\n• Need-Based Scholarship\n• SC/ST/OBC Scholarship\n• Sports Scholarship\n• Girl Child Scholarship\n• And more!\n\nClick 'Scholarships' for details!";
+        }
+        return "🎓 Academic Information includes Fees, Admission Info, Scholarships, and Campus Facilities. What would you like to know?";
+      }
+
+      // Campus facilities
+      if (msg.includes('library') || msg.includes('hostel') || msg.includes('bus') || msg.includes('internet') || msg.includes('facility')) {
+        if (msg.includes('library')) {
+          return "📚 Library Info:\n✓ 5,00,000+ books\n✓ FREE library card\n✓ 100+ e-journals\n✓ Hours: 8 AM - 10 PM\n✓ Borrow limit: 5 books for 7 days\n\nClick 'Campus Info' for more!";
+        }
+        if (msg.includes('bus') || msg.includes('transport')) {
+          return "🚌 Bus Pass Info:\n₹500-₹1,200 monthly\n25+ pickup points\nMorning: 6:30-9 AM\nEvening: 4-6:30 PM\n\nClick 'Campus Info' for details!";
+        }
+        if (msg.includes('internet') || msg.includes('wifi')) {
+          return "🌐 Internet Access:\n✓ Campus Wi-Fi: 24/7\n✓ Speed: 50-100 Mbps\n✓ Unlimited data\n✓ Max 3 devices per student\n✓ SSID: Institution_Student_Network\n\nCredentials provided during orientation!";
+        }
+        if (msg.includes('hostel')) {
+          return "🏨 Hostel Facilities:\n✓ Separate Boys & Girls hostels\n✓ Wi-Fi, AC, Laundry\n✓ 3 meals + snacks daily\n✓ 24-hour security\n\nClick 'Campus Info' for more!";
+        }
+        return "🏛️ Campus includes Library, Labs, Hostels, Sports, Cafeteria, Medical Center. What interests you?";
+      }
+
+      // Placement
+      if (msg.includes('placement') || msg.includes('job') || msg.includes('internship') || msg.includes('recruit')) {
+        return "💼 Placement Info:\n✓ 95%+ placement rate\n✓ ₹8-12 LPA average\n✓ Top recruiters: Google, Amazon, TCS, Wipro\n✓ Internships: 6-8 weeks (Summer), 4-6 weeks (Winter)\n\nContact Student Affairs for details!";
+      }
+
+      // Contact
+      if (msg.includes('contact') || msg.includes('phone') || msg.includes('email')) {
+        return "📞 Key Contacts:\n📖 Academic: academics@institution.edu.in\n👥 Student Affairs: studentaffairs@institution.edu.in\n🚌 Transport: transport@institution.edu.in\n🌐 IT Help: ithelp@institution.edu.in\n🆘 Emergency: +91-9999-999-999\n\nClick 'Campus Info' for complete list!";
+      }
+
+      // Help
+      if (msg.includes('help') || msg.includes('menu') || msg.includes('what can')) {
+        return "ℹ️ I can help with:\n\n📅 Events info (Current, Upcoming, Previous)\n🎓 Academic details (Admissions, Fees, Scholarships)\n🏛️ Campus facilities (Library, Bus, Internet)\n💼 Placement & Internships\n📞 Contact information\n\nWhat would you like to know?";
+      }
+
+      // Default responses
+      if (msg.length < 3) {
+        return "Please ask a specific question! Try asking about events, academics, facilities, or placements. 😊";
+      }
+
+      return "I'm here to help! Ask me about events, admissions, fees, scholarships, campus facilities, placements, or contact information. What would you like to know? 🤔";
+    }
+
+    function navigateTo(page) {
+      window.location.href = page;
+    }
+  </script>
+</body>
+</html>

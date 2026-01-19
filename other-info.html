@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Other Academic Information</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .content-section { margin-top: 30px; }
+    .info-card {
+      background: linear-gradient(135deg, rgba(0, 255, 255, 0.08), rgba(0, 204, 136, 0.08));
+      border-left: 4px solid #00ffff;
+      padding: 25px;
+      border-radius: 12px;
+      margin: 20px 0;
+      box-shadow: 0 4px 15px rgba(0, 255, 255, 0.1);
+    }
+    .info-card h3 {
+      color: #00ffff;
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 20px 0;
+    }
+    .service-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(0, 255, 255, 0.2);
+      padding: 18px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+    .service-box:hover {
+      border-color: #00ffff;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+      transform: translateY(-5px);
+    }
+    .service-box h4 {
+      color: #00ffff;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+    .service-box p, .service-box ul { font-size: 13px; line-height: 1.6; }
+    .highlight { color: #00ffff; font-weight: 600; }
+    .section-title { 
+      color: #00ffff; 
+      margin-top: 35px; 
+      margin-bottom: 20px; 
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-counter {
+      display: inline-block;
+      background: linear-gradient(135deg, #00ffff, #00cc88);
+      color: #000;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 28px;
+      font-weight: 700;
+      margin-right: 8px;
+      font-size: 12px;
+    }
+    .policy-item {
+      background: rgba(0, 255, 255, 0.05);
+      border-left: 3px solid #00cc88;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 style="color: #00ffff; text-shadow: 0 0 15px rgba(0, 255, 255, 0.3);">ℹ️ OTHER ACADEMIC INFORMATION</h1>
+    <p class="tagline">Campus facilities, academic policies, and student services</p>
+    
+    <div class="content-section">
+
+      <h2 class="section-title">🏛️ Campus Facilities</h2>
+      <div class="service-grid">
+        <div class="service-box">
+          <h4>📚 Central Library</h4>
+          <ul>
+            <li><strong>Collection:</strong> 5,00,000+ books</li>
+            <li><strong>Digital:</strong> 100+ e-journals</li>
+            <li><strong>Hours:</strong> 8 AM - 10 PM</li>
+            <li><strong>Features:</strong> Study zones, computers</li>
+          </ul>
+        </div>
+
+        <div class="service-box">
+          <h4>🔬 State-of-Art Labs</h4>
+          <ul>
+            <li><strong>Types:</strong> Computer, Physics, Chemistry</li>
+            <li><strong>Equipment:</strong> Latest technology</li>
+            <li><strong>Access:</strong> 24/7 availability</li>
+            <li><strong>Support:</strong> Lab assistants available</li>
+          </ul>
+        </div>
+
+        <div class="service-box">
+          <h4>🏨 Student Hostels</h4>
+          <ul>
+            <li><strong>Separate:</strong> Boys & Girls hostels</li>
+            <li><strong>Amenities:</strong> Wi-Fi, AC, Laundry</li>
+            <li><strong>Meals:</strong> 3 meals daily + snacks</li>
+            <li><strong>Security:</strong> 24-hour security</li>
+          </ul>
+        </div>
+
+        <div class="service-box">
+          <h4>🏋️ Sports Complex</h4>
+          <ul>
+            <li><strong>Gym:</strong> Fully equipped</li>
+            <li><strong>Grounds:</strong> Cricket, badminton</li>
+            <li><strong>Courts:</strong> Basketball, tennis</li>
+            <li><strong>Coaching:</strong> Professional trainers</li>
+          </ul>
+        </div>
+
+        <div class="service-box">
+          <h4>🍽️ Food Courts</h4>
+          <ul>
+            <li><strong>Cuisine:</strong> Indian, Chinese, Continental</li>
+            <li><strong>Quality:</strong> Hygienic & fresh</li>
+            <li><strong>Locations:</strong> Multiple outlets</li>
+            <li><strong>Pricing:</strong> Budget-friendly</li>
+          </ul>
+        </div>
+
+        <div class="service-box">
+          <h4>🏥 Medical Center</h4>
+          <ul>
+            <li><strong>On-campus:</strong> Health center</li>
+            <li><strong>Staff:</strong> Doctors & nurses</li>
+            <li><strong>Services:</strong> Check-ups, first aid</li>
+            <li><strong>Emergency:</strong> 24/7 service</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">📋 Academic Policies</h2>
+      <div class="info-card">
+        <div class="policy-item">
+          <strong>Semester System:</strong> Two semesters per academic year (August-December, January-May)
+        </div>
+        <div class="policy-item">
+          <strong>Attendance Requirement:</strong> Minimum <span class="highlight">75% attendance</span> in all courses mandatory
+        </div>
+        <div class="policy-item">
+          <strong>Grading System:</strong> CGPA based (10-point scale) for accurate evaluation
+        </div>
+        <div class="policy-item">
+          <strong>Course Load:</strong> 12-16 credit hours per semester (typical)
+        </div>
+        <div class="policy-item">
+          <strong>Evaluation Method:</strong> Continuous assessment (40%) + End-semester exam (60%)
+        </div>
+        <div class="policy-item">
+          <strong>Pass Grade:</strong> Minimum CGPA of <span class="highlight">5.0</span> required
+        </div>
+        <div class="policy-item">
+          <strong>Grade Card:</strong> Available within 30 days after examination
+        </div>
+        <div class="policy-item">
+          <strong>Re-attempt:</strong> Can re-attempt courses to improve grades
+        </div>
+      </div>
+
+      <h2 class="section-title">👥 Student Support Services</h2>
+      <div class="service-grid">
+        <div class="service-box">
+          <h4>📖 Academic Counseling</h4>
+          <p>Expert guidance for course selection and academic planning to ensure your success.</p>
+        </div>
+
+        <div class="service-box">
+          <h4>💼 Career Guidance</h4>
+          <p>Resume building, interview preparation, and professional job placement support.</p>
+        </div>
+
+        <div class="service-box">
+          <h4>🧠 Mental Health Support</h4>
+          <p>Professional counseling services and psychological support for your well-being.</p>
+        </div>
+
+        <div class="service-box">
+          <h4>♿ Disability Services</h4>
+          <p>Special accommodations and assistance for students with disabilities.</p>
+        </div>
+
+        <div class="service-box">
+          <h4>🤝 Peer Mentoring</h4>
+          <p>Senior students mentor junior students for smooth academic transition.</p>
+        </div>
+
+        <div class="service-box">
+          <h4>💰 Financial Aid</h4>
+          <p>Information about scholarship and financial assistance opportunities.</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">📚 Library Card Services</h2>
+      <div class="info-card">
+        <h3>📖 Library Card Registration</h3>
+        <ul style="margin-left: 15px;">
+          <li><strong>Issue:</strong> Automatically issued upon admission at library counter</li>
+          <li style="margin-top: 10px;"><strong>Cost:</strong> <span class="highlight">FREE - Complimentary</span> for all students</li>
+          <li style="margin-top: 10px;"><strong>Validity:</strong> Valid throughout entire course duration</li>
+          <li style="margin-top: 10px;"><strong>Replacement Fee:</strong> ₹100 for lost/damaged card</li>
+          <li style="margin-top: 10px;"><strong>Books Limit:</strong> Maximum 5 books at a time</li>
+          <li style="margin-top: 10px;"><strong>Borrowing Period:</strong> 7 days (renewable once)</li>
+          <li style="margin-top: 10px;"><strong>Late Fine:</strong> ₹5 per day per book</li>
+          <li style="margin-top: 10px;"><strong>Digital Access:</strong> Online e-books & journals included</li>
+          <li style="margin-top: 10px;"><strong>Library Hours:</strong> <span class="highlight">8:00 AM - 10:00 PM (Daily)</span></li>
+        </ul>
+
+        <div style="background: rgba(0, 255, 255, 0.1); padding: 15px; border-radius: 8px; margin-top: 15px;">
+          <h4 style="color: #00cc88; margin-bottom: 10px;">✨ Library Features:</h4>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+            <div>✓ 5,00,000+ books</div>
+            <div>✓ 100+ e-journals</div>
+            <div>✓ Quiet study zones</div>
+            <div>✓ Group study areas</div>
+            <div>✓ Computer labs</div>
+            <div>✓ Print & copy services</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">🚌 College Bus Pass</h2>
+      <div class="info-card">
+        <h3>🚍 Bus Pass Details</h3>
+        <ul style="margin-left: 15px;">
+          <li><strong>Availability:</strong> Optional transport for all students</li>
+          <li style="margin-top: 10px;"><strong>Monthly Charges:</strong> <span class="highlight">₹500 - ₹1,200</span> (by distance zones)</li>
+          <li style="margin-top: 10px;"><strong>Routes:</strong> Multiple routes covering major city areas</li>
+          <li style="margin-top: 10px;"><strong>Fleet:</strong> Air-conditioned buses with GPS tracking</li>
+          <li style="margin-top: 10px;"><strong>Safety Features:</strong> Guards, emergency kits, panic buttons</li>
+          <li style="margin-top: 10px;"><strong>Pickup Points:</strong> <span class="highlight">25+ locations</span> across the city</li>
+          <li style="margin-top: 10px;"><strong>Schedule:</strong>
+            <ul style="margin-left: 15px; margin-top: 8px;">
+              <li>🌅 <strong>Morning Shift:</strong> 6:30 AM - 9:00 AM</li>
+              <li>🌆 <strong>Evening Shift:</strong> 4:00 PM - 6:30 PM</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h4 style="color: #00cc88; margin-top: 20px; margin-bottom: 10px;">📝 How to Apply:</h4>
+        <div style="background: rgba(0, 0, 0, 0.2); padding: 15px; border-radius: 8px;">
+          <div style="margin-bottom: 10px;"><span class="step-counter">1</span> Visit Transport Office (Admin Building)</div>
+          <div style="margin-bottom: 10px;"><span class="step-counter">2</span> Fill registration form & choose route</div>
+          <div style="margin-bottom: 10px;"><span class="step-counter">3</span> Pay ₹200 one-time registration fee</div>
+          <div style="margin-bottom: 10px;"><span class="step-counter">4</span> Pay monthly charges by 1st of month</div>
+          <div><span class="step-counter">5</span> Receive bus pass ID card</div>
+        </div>
+        <p style="margin-top: 10px; font-size: 13px;"><strong>Contact:</strong> transport@institution.edu.in | +91-731-2767-505</p>
+      </div>
+
+      <h2 class="section-title">🌐 College Internet Access</h2>
+      <div class="info-card">
+        <h3>📡 Campus Wi-Fi Network</h3>
+        <ul style="margin-left: 15px;">
+          <li><strong>Network Name:</strong> Institution_Student_Network</li>
+          <li style="margin-top: 10px;"><strong>Authentication:</strong> Login with roll number & password</li>
+          <li style="margin-top: 10px;"><strong>Data Limit:</strong> <span class="highlight">Unlimited</span> (fair usage policy applies)</li>
+          <li style="margin-top: 10px;"><strong>Speed:</strong> 50 Mbps to 100 Mbps</li>
+          <li style="margin-top: 10px;"><strong>Availability:</strong> <span class="highlight">24/7</span> (scheduled maintenance may apply)</li>
+          <li style="margin-top: 10px;"><strong>Device Limit:</strong> Maximum 3 devices per student</li>
+          <li style="margin-top: 10px;"><strong>Coverage Areas:</strong>
+            <ul style="margin-left: 15px; margin-top: 8px;">
+              <li>✓ Classrooms & lecture halls</li>
+              <li>✓ Library (all areas)</li>
+              <li>✓ Hostel rooms & common areas</li>
+              <li>✓ Cafeteria & recreation zones</li>
+              <li>✓ Administrative buildings</li>
+              <li>✓ Laboratories & computer centers</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h4 style="color: #00cc88; margin-top: 20px; margin-bottom: 10px;">🔧 Technical Support:</h4>
+        <ul style="margin-left: 15px;">
+          <li><strong>Password Reset:</strong> Available at IT Help Desk (Building A, Ground Floor)</li>
+          <li style="margin-top: 10px;"><strong>Support Hours:</strong> 9:00 AM - 6:00 PM (Monday-Friday)</li>
+          <li style="margin-top: 10px;"><strong>Email:</strong> ithelp@institution.edu.in</li>
+          <li style="margin-top: 10px;"><strong>Usage Monitor:</strong> Track usage via student portal</li>
+        </ul>
+      </div>
+
+      <h2 class="section-title">🎪 Student Clubs & Activities</h2>
+      <div class="info-card">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+          <div style="background: rgba(0, 255, 255, 0.1); padding: 10px; border-radius: 6px;">💻 Coding Club</div>
+          <div style="background: rgba(0, 255, 255, 0.1); padding: 10px; border-radius: 6px;">🤖 Robotics Club</div>
+          <div style="background: rgba(0, 255, 255, 0.1); padding: 10px; border-radius: 6px;">🧠 AI/ML Club</div>
+          <div style="background: rgba(0, 255, 255, 0.1); padding: 10px; border-radius: 6px;">🎨 Cultural Club</div>
+          <div style="background: rgba(0, 255, 255, 0.1); padding: 10px; border-radius: 6px;">⚽ Sports Club</div>
+          <div style="background: rgba(0, 255, 255, 0.1); padding: 10px; border-radius: 6px;">🚀 Entrepreneurship</div>
+          <div style="background: rgba(0, 255, 255, 0.1); padding: 10px; border-radius: 6px;">🎤 Debate Club</div>
+          <div style="background: rgba(0, 255, 255, 0.1); padding: 10px; border-radius: 6px;">🌍 Environmental Club</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">💼 Placement & Internships</h2>
+      <div class="service-grid">
+        <div class="service-box">
+          <h4>📊 Placement Stats</h4>
+          <ul style="font-size: 13px;">
+            <li><strong>Rate:</strong> <span class="highlight">95%+</span></li>
+            <li><strong>Timeline:</strong> 6 months</li>
+            <li><strong>Avg Package:</strong> ₹8-12 LPA</li>
+          </ul>
+        </div>
+
+        <div class="service-box">
+          <h4>🏢 Top Recruiters</h4>
+          <ul style="font-size: 13px;">
+            <li>Google, Amazon</li>
+            <li>TCS, Wipro</li>
+            <li>Infosys, Microsoft</li>
+          </ul>
+        </div>
+
+        <div class="service-box">
+          <h4>📚 Internship Opportunities</h4>
+          <ul style="font-size: 13px;">
+            <li>Summer: 6-8 weeks</li>
+            <li>Winter: 4-6 weeks</li>
+            <li>Final Year: 8-16 weeks</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">📞 Important Contacts</h2>
+      <div class="info-card">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px;">
+          <div style="background: rgba(0, 255, 255, 0.1); padding: 12px; border-radius: 6px;">
+            <strong style="color: #00ffff;">📖 Academic Office</strong><br>
+            <small>academics@institution.edu.in<br>+91-731-2767-502</small>
+          </div>
+          <div style="background: rgba(0, 255, 255, 0.1); padding: 12px; border-radius: 6px;">
+            <strong style="color: #00ffff;">📋 Registrar Office</strong><br>
+            <small>registrar@institution.edu.in<br>+91-731-2767-503</small>
+          </div>
+          <div style="background: rgba(0, 255, 255, 0.1); padding: 12px; border-radius: 6px;">
+            <strong style="color: #00ffff;">👥 Student Affairs</strong><br>
+            <small>studentaffairs@institution.edu.in<br>+91-731-2767-504</small>
+          </div>
+          <div style="background: rgba(0, 255, 255, 0.1); padding: 12px; border-radius: 6px;">
+            <strong style="color: #00ffff;">🚌 Transport Office</strong><br>
+            <small>transport@institution.edu.in<br>+91-731-2767-505</small>
+          </div>
+          <div style="background: rgba(0, 255, 255, 0.1); padding: 12px; border-radius: 6px;">
+            <strong style="color: #00ffff;">🌐 IT Help Desk</strong><br>
+            <small>ithelp@institution.edu.in<br>Available 9 AM - 6 PM</small>
+          </div>
+          <div style="background: rgba(0, 255, 255, 0.1); padding: 12px; border-radius: 6px;">
+            <strong style="color: #00ffff;">🆘 Emergency Hotline</strong><br>
+            <small>+91-9999-999-999<br>Available 24/7</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="academic-category.html" class="back">← Back to Academics</a>
+  </div>
+</body>
+</html>

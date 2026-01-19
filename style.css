@@ -438,7 +438,7 @@ body.welcome {
 
 /* Welcome overlay: positioned above verify button inside container */
 #welcomeOverlay { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; margin-bottom: 40px; }
-#welcomeOverlay h1 { font-size: 28px; font-weight: 700; margin: 0; color: #00ffff; text-shadow: 0 0 15px rgba(0, 255, 255, 0.4); letter-spacing: 1px; line-height: 1.4; }
+#welcomeOverlay h1 { font-size: 42px; font-weight: 700; margin: 0; color: #00ffff; text-shadow: 0 0 15px rgba(0, 255, 255, 0.4); letter-spacing: 1px; line-height: 1.4; }
 
 /* Event images: enforce consistent MEDIUM size and centered */
 .container > img, .event-image img { max-width: 380px; width: 100%; margin: 18px auto; display:block; }
